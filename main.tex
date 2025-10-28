@@ -1,0 +1,229 @@
+% ---------------------------------------------------------------------------
+% Author guideline and sample document for EG publication using LaTeX2e input
+% D.Fellner, v1.13, Jul 31, 2008
+
+\documentclass{egpubl}
+\usepackage{fpoc}
+
+\WsPaper
+
+\electronicVersion % can be used both for the printed and electronic version
+
+% !! *please* don't change anything above
+% !! unless you REALLY know what you are doing
+% ------------------------------------------------------------------------
+
+% for including postscript figures
+% mind: package option 'draft' will replace PS figure by a filname within a frame
+\ifpdf \usepackage[pdftex]{graphicx} \pdfcompresslevel=9
+\else \usepackage[dvips]{graphicx} \fi
+
+\PrintedOrElectronic
+
+% prepare for electronic version of your document
+\usepackage{t1enc,dfadobe}
+
+\usepackage{egweblnk}
+\usepackage{cite}
+\usepackage{graphicx}
+% my packages
+\usepackage{array,booktabs}
+\usepackage{tablestyles}
+\usepackage{color}
+\usepackage{rotating}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{hyperref}
+% For backwards compatibility to old LaTeX type font selection.
+% Uncomment if your document adheres to LaTeX2e recommendations.
+% \let\rm=\rmfamily    \let\sf=\sffamily    \let\tt=\ttfamily
+% \let\it=\itshape     \let\sl=\slshape     \let\sc=\scshape
+% \let\bf=\bfseries
+
+% end of prologue
+
+\newcommand\todo[1]{\textcolor{red}{\textit{#1}}}
+
+% ---------------------------------------------------------------------
+
+\title{Everything Everywhere all at Visualization: State-of-the-Art Research and Future Challenge}
+
+\author[{Jing Fu - Digitalization}]
+{\parbox{\textwidth}{\centering Jing Fu$^{1}$}
+        \\
+% For Computer Graphics Forum: Please use the abbreviation of your first name.
+{\parbox{\textwidth}{\centering $^1$Zurich University, Switzerland 21-740-493
+       }
+}
+}
+
+%-------------------------------------------------------------------------
+\begin{document}
+
+ \teaser{
+  \includegraphics[width=\linewidth]{images/teaser1.png}
+  \centering
+   \caption{The teaser figure has a special Latex syntax. All remaining figures will work}
+ \label{fig:teaser}
+}
+
+\maketitle
+%-------------------------------------------------------------------------
+\begin{abstract}
+   
+This article provides an overview of Interactive Visual Data Analysis (IVDA) tools and their applications in data visualization and digitalization. The report presents a mini survey of the latest developments in this field, including a scoring system for Excel sheets and two categorization methods to help researchers understand current trends. The article concludes with a discussion of the challenges and opportunities for future progress in the field of IVDA.
+\printccsdesc   
+\end{abstract}  
+%-------------------------------------------------------------------------
+\section{Introduction}
+Interactive Visual Data Analysis (IVDA) tools have become increasingly important in the field of data visualization and digitalization. With the exponential growth of data being generated, there is a growing need for tools that can help make sense of this data and present it in a way that is both intuitive and useful. IVDA tools allow for the exploration and analysis of data in an interactive and visual manner, making it easier to identify patterns, trends, and insights that might not be immediately apparent from raw data alone.
+Recent research has shown that the use of IVDA tools can lead to improved understanding and decision-making, particularly in complex and multi-dimensional data scenarios. Furthermore, IVDA has been shown to have potential applications in a wide range of fields, including business, finance, healthcare, and scientific research.
+This article presents a mini-survey containing 25 papers of the latest developments in the field of IVDA. The year distribution of the articles is as follows Figure\ref{fig:distribution}. The report includes a scoring system for Excel sheets scores and two novel categorization methods. At the end of this work, it concludes with a discussion of the challenges and opportunities for future progress in the field of IVDA, making it an invaluable resource for anyone interested in this area.
+\begin{figure}
+  \includegraphics[width=\linewidth]{images/distribution.png}
+  \caption{The histogram of published years supported by\cite{beck2015visual}.}
+  \label{fig:distribution}
+\end{figure}
+
+\input{table.tex}%-------------------------------------------------------------------------
+\section{Methodology}
+In this section, before going deep into the synthesis of the papers, I will describe my methodology for building the scoring system in Excel sheet and also the taxonomies.
+\subsection{Scoring System}
+\begin{figure}
+  \includegraphics[width=\linewidth]{images/pic1.jpg}
+  \caption{The scoring system for five criteria included in the excel sheet.}
+  \label{fig:score}
+\end{figure}
+
+
+Aim to provide a relatively objective score for each paper. I offer a scoring system for five main criteria in Excel sheet in Figure~\ref{fig:score}.
+We can notice papers from our collections contain two classifications. One category is tool-based applied research; the other is other types of research.For tool-based studies, we focus on scoring based on the tool developed in the study, and for other types of studies, we focus on scoring the relevance of the topic discussed in the paper.
+\begin{itemize}
+	\item Tool-based Research\\
+        For tool-based Research, we have derived several sub-criteria to help us gain a clear and precise evaluation. 
+    \begin{enumerate}
+        \item Machine Learning\\
+        We use model complexity to measure its score.The higher the complexity of the model, the higher the score, and vice versa.
+        \item Interactive Machine Learning\\
+        There are four important features of interactive machine learning which consists of explainability, interpretability, visualization and human engagement. The first three features were selected from model in ~\cite{wondimu2022interactive}, and we also added the feature of human engagement considering the role of human. 
+        \begin{enumerate}
+        \item Interpretability\\
+        In this work, interpretability means the causality in this machine learning system can be observed. In other words, we can predict what will change when we change some parameters.
+        \item Explainability\\
+         Expainability goes deep than interpretability which requires to know the clear and accurate mechanism behind this change.
+         \item Visualization\\
+         Visualization support direct user interaction for exploring and
+         acquiring insight into useful information embedded in the
+         underlying data, which contains scientific visualization and information visualization~\cite{de2003visual}.
+         \item Human Engagement\\
+         Human Engagement is measured by the extent to performance of the system is enhanced through human contributions.
+        \end{enumerate}
+        According to the above four factors, we can give a quick evaluation of the tool; if the tool is not related to the topic of interactive ml, it is assigned 0 points. If it is the topic of interactive ml but does not have any of the characteristics, it has 2 points, and 2 points increase each characteristic all four characteristics are met for a total score of 10 points. Table~\ref{table:tab1} presents this concisely.
+        
+        \item Interactive Visualization\\
+        Interactive Visualization refers to techniques that visualize and explore data by manipulating the color, brightness, size, and shape of visualization~\cite{cui2019visual}. We select five representative techniques to measure this criterion: Analysis, Search, Query, Encode and Manipulate. Similar to what we discussed in Interactive Learning, 2 points are assigned for each condition met, 0 points if not.
+        \item Visual Analytics and Human in the Loop\\
+        For these two, the main focus is on topic relevance, which inevitably leads to a certain amount of subjectivity.
+    \end{enumerate}
+        \item Other\\
+        Under this category, the score is decided by topic relevance. For example, the paper~\cite{sacha2017you} in our collection is about interactive machine learning and its visualization technique which help it gain full scores in \textit{Visual Analytics}, \textit{Interactive Machine Learning}, and \textit{Interactive Visualizations}, respectively. Although this paper presents some contents of machine learning, the main point is to introduce us to interactive machine learning. Due to this, it gains a relatively low score in criteria \textit{Interactive Machine Learning}, only 4.
+        
+\end{itemize}
+\subsection{Categorization Method}
+\begin{itemize}
+\item Guideline\\
+With visualization playing a significant role in many interdisciplinary fields, having guidelines to guide people's practice is crucial. As Chen et al. proposed in  ~\cite{chen2017pathways}, "Building a theoretical foundation for visualization is the collective responsibility of the visualization community," exploring the presence or absence of a guideline in a paper and classifying it is meaningful to researchers who need to conduct a summary guideline in the future.
+In this work, classification regarding guidelines consists of the following aspects which shows in Table~\ref{table:tab2}.
+\begin{figure}
+  \includegraphics[width=\linewidth]{images/pic2.png}
+  \caption{The categorization system based on guidelines and tools.}
+  \label{fig:cate1}
+\end{figure}
+\item Evaluation Methods\\
+Although \cite{isenberg2013systematic} discusses the problem of evaluation usage scenarios in more depth than the evaluation method, here this work extracted the 11 evaluation methods commonly used in these seven scenarios for classification simplicity and combined field observation and lab observation into the observation class, as shown in Table\ref{table:tab5}. The classification method is shown in the figure \ref{fig:eva}.
+The 25 articles described in terms of evaluation method are showed in the TableTable~\ref{tab:BBToUS}.
+\begin{figure}
+  \includegraphics[width=\linewidth]{images/evaluation.jpg}
+  \caption{The categorization system based on guidelines and tools.}
+  \label{fig:eva}
+\end{figure}
+\end{itemize}
+\section{Synthesis of the Papers of the Reading List}
+\subsection{Guideline-based categorization}
+We use a four-quadrant classification method here to classify collections based on whether they are tool-based researches and whether they provide guidelines. The classification results are referred to Table \ref{table:tab3}.
+
+We can find that out of the 25 articles, more than half of them, 15 are about developing visualization tools, and only 3 of these 15 provide us with guidelines. Overall, there are also very few articles that provide guidelines. Providing reliable and trustworthy guidelines is a future direction for visualization tool development, which we will also discuss later in the article.
+
+\subsection{Evaluation-based categorization}
+We use the evaluation-method-based method mentioned above to classify the collections table obtained as Table~\ref{table:tab6}.
+It is difficult to find a uniform pattern of using evaluation methods from the collection. Moreover, it is found that the use of evaluation terminology is not uniform among researchers in our study, which makes our study difficult.
+It is worth noting that both classification schemes here using unique mapping.
+\section{Digitalization Special}
+\begin{itemize}
+	\item Introduction\\
+My focus topic is digitalization which helps digital transformation using IVDA tools. Inspired by the research concerning visual analysis in soccer \cite{bernard2017visual}, I narrowed my focus to digitalization in soccer. Surprisingly, according to the survey \cite{perin2018state}, the use of visualization in sports is not uncommon, with soccer being the most popular sport in which visualization is used.\\
+Humans have been hosting sporting events for a very long time, and recording game data has been around as long as hosting sporting events. With the development of technology, the data recorded by humans have gradually become more accurate, and the scope of recording has gradually expanded. As a result, we have ample sports data. I chose this topic not just out of interest but also because the development of visualization technology can be constructive in a complex team sport like soccer from different perspectives. \\
+\textit{Soccerstories} \cite{perin2013soccerstories}published in 2013 is a visualization interface providing player's movement to support soccer analysis. This tool provides the composition of different phases, which can help analysts gain more insights in practical.\\
+\textit{Feature-Driven Visual Analytics of Soccer Data} \cite{sacha2014feature} published in 2014 introduces us to an interactive visualization system for movement features and also events which allows analysts to explore data under different views, including single-player, multiple-player, and event-based views.\\
+\textit{A Table! Improving Temporal Navigation in Soccer Ranking Tables} \cite{perin2014table} also published in 2014, introduces us to an advanced technique to reduce the disadvantages of typical ranking. It develops two interactive visual ranking tools DRAG-CELL to support better temporal analysis in the way to manipulate directly ranking tables and explore a championship using a line chart, respectively.\\
+\textit{Investigating the direct manipulation of ranking tables for time navigation} \cite{vuillemot2015investigating} published in 2015 introduce a novel time navigation technique to update ranking tables by direct manipulation. It is an interactive visualization tool that provides a line chart on top of the ranking table.\\
+\textit{Visual analysis of pressure in football} \cite{andrienko2017visual} published in 2017 propose a computational approach to detecting and quantifying the relationships of pressure emerging during a game. The researchers also provide both static and dynamic visualization tools as well as interactive query tools to support better strategic analysis.
+ \end{itemize}
+ \begin{itemize}
+	\item Discussion
+ \begin{enumerate}
+ \item Building the Collection\\
+ I mainly used primarily used Google Scholar and IEEE Xplore in this phase with keywords such as \textit{interactive soccer analysis}, \textit{sports visualization}, and \textit{interactive data visualization survey}. In this process, the proper survey paper such as \cite{perin2018state} can quickly help to understand the big picture of the specific field and was very helpful in finding the literature relating to my focus.The sources of the literature and the year of publication are referenced in the following table. \ref{table:tab4}
+ \item Topic\\
+Although these five articles all belong to the field of digitalization under the field of interactive data analysis, they all study soccer data. However, the purpose of these five articles is different. One [\cite{perin2014table} \cite{vuillemot2015investigating}] focuses on ranking tools to make them more exploratory and efficient, while the other []targets soccer strategy analysis to help soccer analysts make greater use of data.
+\end{enumerate}
+ \item The role of visualization in soccer analysis
+ \begin{enumerate}
+     \item Better performance\\
+     As mentioned in several articles, visualization tools help team analysts understand player characteristics and grasp game situations better.
+     \item Better entertainment\\
+     With millions of soccer fans worldwide, developing interactive ranking tools and other tools can engage fans more. The application of more visual technologies for soccer analytics can facilitate soccer by giving soccer fans access to soccer knowledge at a lower cost. At the same time, soccer matches will become more strategic and spectator-friendly due to improved analytics.
+ \end{enumerate}
+ \item Challenges
+ \begin{enumerate}
+     \item Data privacy\\
+     Under the regulation of GDPR, it is challenging to use data appropriately. The extent to which a player's health should be exposed is controversial.
+    \item Data volume\\
+    The data relating to soccer matches are complicated to handle. Firstly, there are many players on the team. Secondly, the game is long and generates many data. Finally, there are many types of data: game video is audio data, player health data is quantitative data, game strategy is textual data, and weather data. Data integration will be a big challenge.
+\end{enumerate}
+\end{itemize}
+\section{Discussion and Challenges}
+\begin{itemize}
+    \item Brain burden\\
+    In the collection of this work, both theoretical and applied research rarely discusses brain burden from a cognitive perspective, and in the process of research, it can be found that if it is tool-based research, the tools are often complex, but not the more complex the tool is, the more user-friendly it is. Therefore, the validity of the tools is worth further verification.
+    \item Guidelines\\
+    In the third part of this paper, based on the classification study of the guideline, we can see that 18 out of 25 articles do not provide a guideline, only 7 mention it, and only one is about the guideline topic. This also reflects a current situation in the field of visualization that we lack a guideline with rigorous theoretical support.
+    \item Evaluation\\
+    As we observed in our previous research on the classification of evaluation methods, it is difficult to find patterns for a particular type of research using a particular evaluation method.
+    \item Industrialized\\
+    All the tool-based papers we have studied stay in academic research tools but do not enter commercial use, which can somewhat block the spread of novel technologies and also make it difficult to progress because of the lack of feedback from industry and practice. It can be a hindrance for researchers who develop applied tools.
+\end{itemize}
+\section{Future Work}
+\begin{itemize}
+    \item Collections \\
+    In response to the above discussion and challenges, future work in interactive visualization research should have more guidelines and a more uniform evaluation methodology. And the industrialization and popularization of tools should be actively promoted. Of course, the field of visualization itself, as a cross-discipline, should also draw on the strengths of various disciplines.
+    \item My Survey\\
+    There is room for the work to go further in the classification of collections, both in terms of complexity and refinement of the classification criteria. Furthermore, I would like to present more easy-to-understand, concise, and beautiful tables and images. In the future, I plan to expand the number of papers and gain a deeper understanding of the field.
+\end{itemize}
+\section{Conclusion}
+In this paper we have proposed one novel scoring system and two novel approach for classifying literature based on guidelines and evaluation method respectively. This will not only provide researchers with a clearer idea, but also weaken the knowledge gap to a certain extent. This  Collections are mapped to the visual space via a unique projection which can lay the foundation for future studies by other researchers.
+Future work will include the more prudent methodologies about categorization and score. In addition, it would be interesting to widen the scope and
+the collection in our future study.
+\section{Acknowledgement}
+I would like to thank Prof.Bernard and his teaching group for providing materials which will be very helpful for my future study. I also want to thank my supervisor Madhav's feedback. Without him, this work would not have been completed properly. 
+\bibliographystyle{eg-alpha-doi}
+
+\bibliography{references}
+
+%-------------------------------------------------------------------------
+\newpage
+
+\end{document}
